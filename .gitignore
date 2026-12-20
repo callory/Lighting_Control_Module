@@ -14,3 +14,30 @@ Project Outputs for */
 *.PcbDoc.Local
 *.SchDoc.Local
 *.PrjPcb.Local
+
+
+# Dossier 
+3D/
+simulation/ 
+
+#fichiers 
+Job1.Outjob
+
+# Software 
+build/
+.settings/
+.vscode/
+.clangd
+.cache/
+
+
+*.elf
+*.hex
+*.bin
+*.map
+*.o
+*.pem
+*.key
+.env
+*.xls
+*.xlsx
