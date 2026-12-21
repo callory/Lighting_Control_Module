@@ -94,7 +94,7 @@ int main(void)
   MX_USART1_UART_Init();
   MX_TIM15_Init();
   /* USER CODE BEGIN 2 */
-  HAL_TIMEx_PWMN_Start(&htim15, TIM_CHANNEL_1);
+  
 
   /* USER CODE END 2 */
 

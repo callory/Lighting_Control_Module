@@ -49,6 +49,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/gpio_def.c
     Core/Src/main.c
     Core/Src/tests.c
+    Core/Src/pwm_def.c
 
 )
 
