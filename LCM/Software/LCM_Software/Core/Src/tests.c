@@ -53,7 +53,6 @@ void test_gpio_outputs(void)
             return;
         }
     }
-
     printf("Niveau pour %s (0 ou 1) : ", g->fct_gpio);
     fflush(stdout);
     HAL_UART_Receive(&huart1, &logical_level, 1, HAL_MAX_DELAY);
