@@ -26,6 +26,7 @@
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
 #include "test_lcm.h"
+#include "app_lcm.h"
 
 /* USER CODE END Includes */
 
@@ -68,8 +69,6 @@ void SystemClock_Config(void);
 int main(void)
 {
 
-  
-
   /* USER CODE BEGIN 1 */
 
   /* USER CODE END 1 */
@@ -106,8 +105,8 @@ int main(void)
 
   while (1)
   {
-
-    fct_test();
+    app_lcm_run();
+    // fct_test();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

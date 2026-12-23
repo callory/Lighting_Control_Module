@@ -28,7 +28,7 @@ void test_gpio_inputs(void)
     for (nom_gpio_e nom = 0; nom < NB_GPIO; nom++)
     {
         const definition_gpio_t *gpio_def = GetGPIO(nom);
-        if (gpio_def != NULL && gpio_def->Mode == GPIO_MODE_INPUT)
+        if (gpio_def != NULL && gpio_def->Mode == GPIO_MODE_IT_RISING_FALLING)
         {
             GPIO_PinState pin_state = HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number);
             printf("%-22s %d\r\n", gpio_def->fct_gpio, pin_state);
@@ -70,12 +70,12 @@ void test_gpio_outputs(void)
 
     if (logical_level == '1')
     {
-        set_gpio((definition_gpio_t *)g);
+        set_gpio(output_to_test);
         printf("Sortie %s mise a %c\r\n", g->fct_gpio, logical_level);
     }
     else if (logical_level == '0')
     {
-        reset_gpio((definition_gpio_t *)g);
+        reset_gpio(output_to_test);
         printf("Sortie %s mise a %c\r\n", g->fct_gpio, logical_level);
     }
     else
