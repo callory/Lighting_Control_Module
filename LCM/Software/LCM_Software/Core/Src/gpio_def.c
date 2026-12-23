@@ -32,3 +32,20 @@ const definition_gpio_t *GetGPIO(nom_gpio_e nom)
     }
     return &gpio_definitions[nom];
 }
+
+void set_gpio(definition_gpio_t *gpio_def){
+    
+    if (gpio_def->Mode == GPIO_MODE_OUTPUT_PP)
+    {
+        HAL_GPIO_WritePin(gpio_def->port_gpio, gpio_def->pin_number, GPIO_PIN_SET);
+    }
+}
+
+
+void reset_gpio(definition_gpio_t *gpio_def){
+    
+    if (gpio_def->Mode == GPIO_MODE_OUTPUT_PP)
+    {
+        HAL_GPIO_WritePin(gpio_def->port_gpio, gpio_def->pin_number, GPIO_PIN_RESET);
+    }
+}

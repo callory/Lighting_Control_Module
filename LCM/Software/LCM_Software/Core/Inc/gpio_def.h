@@ -39,5 +39,7 @@ typedef struct {
 }definition_gpio_t;
 
 const definition_gpio_t *GetGPIO(nom_gpio_e nom);
+void set_gpio(definition_gpio_t *gpio_def);
+void reset_gpio(definition_gpio_t *gpio_def);
 
 #endif //GPIO_DEF_H
