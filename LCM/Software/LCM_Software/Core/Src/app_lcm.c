@@ -15,13 +15,16 @@
 ////////////// DÉCLARATION DES VARIABLES GLOBALES /////////////////////////
 static volatile uint16_t flag_evt_pin = 0;
 ////////////// FONCTIONS PRIVÉES /////////////////////////
-
+// flag_evt_pin permet de mettre à 1 les bits des GPIO qui ont changé d'état (16 bits pour 16 GPIO)
 void exti_event(uint16_t GPIO_Pin)
 {
     // Cette fonction est appelée lorsqu'une interruption sur un GPIO d'entrée est déclenchée
     // Vous pouvez ajouter ici le code pour gérer l'événement d'interruption
     flag_evt_pin |= GPIO_Pin; // Mettre à jour le flag pour indiquer qu'une interruption a été déclenchée
 }
+
+// déclencher par l'EXTI (interruption sur GPIO) pour les broches configurées en entrée
+//Appel exti_event() pour gérer l'événement d'interruption
 void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin) { exti_event(GPIO_Pin); }
 void HAL_GPIO_EXTI_Falling_Callback(uint16_t GPIO_Pin) { exti_event(GPIO_Pin); }
 
@@ -37,18 +40,21 @@ void app_lcm_run(void)
 
     uint16_t pin_state_changed;
 
-    __disable_irq(); // lecture atomique du drapeau
+    __disable_irq(); // désactive les interruptions
     pin_state_changed = flag_evt_pin;
     flag_evt_pin = 0;
-    __enable_irq();
+    __enable_irq(); // réactive les interruptions
+
     if (pin_state_changed == 0)
     {
         return; // Aucun événement à traiter
     }
+    // parcours la table des GPIO pour voir quel GPIO a changé d'état
     for (nom_gpio_e nom = 0; nom < NB_GPIO; nom++)
     {
 
         const definition_gpio_t *gpio_def = GetGPIO(nom);
+        // Vérifie si le GPIO est valide et si son état a changé sinon on passe au suivant
         if (gpio_def == NULL || !(pin_state_changed & gpio_def->pin_number))
         {
             continue;
@@ -63,7 +69,7 @@ void app_lcm_run(void)
                 set_gpio(EN_FEUX_D_GPIO);
                 set_gpio(EN_FEUX_G_GPIO);
             }
-            else if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_SET)
+            else
             {
                 reset_gpio(EN_FEUX_D_GPIO);
                 reset_gpio(EN_FEUX_G_GPIO);
@@ -75,7 +81,7 @@ void app_lcm_run(void)
                 start_pwm(PWM_CLIGNO_GAUCHE);
                 set_gpio(LED_CLIGNO_G_GPIO);
             }
-            else if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_SET)
+            else
             {
                 stop_pwm(PWM_CLIGNO_GAUCHE);
                 reset_gpio(LED_CLIGNO_G_GPIO);
