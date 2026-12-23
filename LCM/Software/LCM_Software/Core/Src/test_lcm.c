@@ -1,4 +1,4 @@
-#include "tests.h"
+#include "test_lcm.h"
 #include "gpio_def.h"
 #include <stdio.h>
 #include "stm32g0xx_hal.h"
@@ -6,10 +6,19 @@
 #include <stdlib.h>
 #include "pwm_def.h"
 
+//////////////// DÉCLARATION DES FONCTIONS PRIVÉES /////////////////////////
+void test_cligno(void);
+void test_gpio_inputs(void);
+void test_gpio_outputs(void);
+
+///////////////////////FONCTIONS PRIVÉES////////////////////////////////////////
+
+
+///////////////////////////////////////////////////////////////////////////
 /*TODO
-- GPIO :
--> une fonction de tests pour les entrées où on lit le niveau logique des entrées et on les affiches dans le terminal (sous forme de tableau)
--> une fonction de tests pour les sorties où on va pouvoir choisir depuis le terminal quel niveau logique à mettre et sur quelles sorties (si essaie d'écrire sur entrée => ca ne marche pas) */
+- ADC : 
+-> une fonction de tests pour la comm SPI avec l'ADC */
+///////////////////////////////////////////////////////////////////////////
 
 void test_gpio_inputs(void)
 {
@@ -74,17 +83,8 @@ void test_gpio_outputs(void)
         printf("Niveau invalide.\r\n");
     }
 
-    // if (logical_level == '0' || logical_level == '1')
-    // {
-    //     HAL_GPIO_WritePin(g->port_gpio, g->pin_number,
-    //                       (logical_level == '1') ? GPIO_PIN_SET : GPIO_PIN_RESET);
-    //     printf("Sortie %s mise a %c\r\n", g->fct_gpio, logical_level);
-    // }
-    // else
-    // {
-    //     printf("Niveau invalide.\r\n");
-    // }
 }
+
 
 void test_cligno(void)
 {
@@ -125,6 +125,7 @@ void test_cligno(void)
         }
     }
 }
+////////////////// FONCTIONS PUBLIQUES ////////////////////////////////////////
 
 void fct_test(void)
 {

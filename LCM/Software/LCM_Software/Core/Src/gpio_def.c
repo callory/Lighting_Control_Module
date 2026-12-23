@@ -1,5 +1,4 @@
 #include "gpio_def.h"
-// #include "stm32g0xx_hal_gpio.h"
 #include "stm32g0xx_hal.h"
 
 static const definition_gpio_t gpio_definitions[NB_GPIO]={
@@ -40,7 +39,6 @@ void set_gpio(definition_gpio_t *gpio_def){
         HAL_GPIO_WritePin(gpio_def->port_gpio, gpio_def->pin_number, GPIO_PIN_SET);
     }
 }
-
 
 void reset_gpio(definition_gpio_t *gpio_def){
     

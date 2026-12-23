@@ -48,8 +48,9 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     Core/Src/gpio_def.c
     Core/Src/main.c
-    Core/Src/tests.c
+    Core/Src/test_lcm.c
     Core/Src/pwm_def.c
+    Core/Src/app_lcm.c
 
 )
 

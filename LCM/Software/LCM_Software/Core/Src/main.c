@@ -25,7 +25,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
-#include "tests.h"
+#include "test_lcm.h"
 
 /* USER CODE END Includes */
 
@@ -68,6 +68,8 @@ void SystemClock_Config(void);
 int main(void)
 {
 
+  
+
   /* USER CODE BEGIN 1 */
 
   /* USER CODE END 1 */
@@ -106,14 +108,6 @@ int main(void)
   {
 
     fct_test();
-    //  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);
-    //  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_1);
-    //  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_2);
-    //  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_10);
-    //  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_11);
-    //  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_12);
-
-    // HAL_Delay(3000);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
