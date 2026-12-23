@@ -94,8 +94,9 @@ int main(void)
   MX_GPIO_Init();
   MX_USART1_UART_Init();
   MX_TIM15_Init();
+  MX_TIM3_Init();
+  MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
-  
 
   /* USER CODE END 2 */
 
@@ -106,6 +107,7 @@ int main(void)
   while (1)
   {
     app_lcm_run();
+    __WFI(); // dort jusqu'à une interruption
     // fct_test();
     /* USER CODE END WHILE */
 

@@ -24,7 +24,7 @@ void exti_event(uint16_t GPIO_Pin)
 }
 
 // déclencher par l'EXTI (interruption sur GPIO) pour les broches configurées en entrée
-//Appel exti_event() pour gérer l'événement d'interruption
+// Appel exti_event() pour gérer l'événement d'interruption
 void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin) { exti_event(GPIO_Pin); }
 void HAL_GPIO_EXTI_Falling_Callback(uint16_t GPIO_Pin) { exti_event(GPIO_Pin); }
 
@@ -75,17 +75,52 @@ void app_lcm_run(void)
                 reset_gpio(EN_FEUX_G_GPIO);
             }
             break;
+
         case BT_CLIGNO_G_GPIO:
             if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
             {
                 start_pwm(PWM_CLIGNO_GAUCHE);
-                set_gpio(LED_CLIGNO_G_GPIO);
+                start_pwm(PWM_LED_CLIGNO_G);
             }
             else
             {
                 stop_pwm(PWM_CLIGNO_GAUCHE);
-                reset_gpio(LED_CLIGNO_G_GPIO);
+                stop_pwm(PWM_LED_CLIGNO_G);
             }
+            break;
+        case BT_CLIGNO_D_GPIO:
+            if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
+            {
+                start_pwm(PWM_CLIGNO_DROIT);
+                start_pwm(PWM_LED_CLIGNO_D);
+            }
+            else
+            {
+                stop_pwm(PWM_CLIGNO_DROIT);
+                stop_pwm(PWM_LED_CLIGNO_D);
+            }
+            break;
+            case PEDALE_FREIN_GPIO:
+            if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET){
+                reset_gpio(EN_STOP_AR_GPIO);
+            }else if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_SET){
+                set_gpio(EN_STOP_AR_GPIO);
+            }
+            break;
+            case BT_WARNING_GPIO:
+            if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET){
+                
+                start_pwm(PWM_CLIGNO_DROIT);
+                start_pwm(PWM_CLIGNO_GAUCHE);
+                start_pwm(PWM_LED_CLIGNO_D);
+                start_pwm(PWM_LED_CLIGNO_G);
+            }else{
+                stop_pwm(PWM_CLIGNO_DROIT);
+                stop_pwm(PWM_CLIGNO_GAUCHE);
+                stop_pwm(PWM_LED_CLIGNO_D);
+                stop_pwm(PWM_LED_CLIGNO_G);
+            }
+            break;
         default:
             break;
         }

@@ -7,6 +7,8 @@
 typedef enum{
     PWM_CLIGNO_DROIT = 0, 
     PWM_CLIGNO_GAUCHE = 1,
+    PWM_LED_CLIGNO_G = 2,
+    PWM_LED_CLIGNO_D = 3,
     NB_PWM,
 }nom_pwm_e;
 
