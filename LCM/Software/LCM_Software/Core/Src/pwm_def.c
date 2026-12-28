@@ -47,5 +47,6 @@ void stop_pwm(nom_pwm_e nom)
         {
             HAL_TIM_PWM_Stop(pwm_def->htim, pwm_def->channel);
         }
+       // __HAL_TIM_SET_COUNTER(pwm_def->htim,0);
     }
 }

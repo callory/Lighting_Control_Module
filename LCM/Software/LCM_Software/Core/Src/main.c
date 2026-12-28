@@ -98,6 +98,25 @@ int main(void)
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
 
+  // 1. S'assurer que les compteurs des esclaves sont bien arrêtés
+  __HAL_TIM_DISABLE(&htim1);
+  __HAL_TIM_DISABLE(&htim3);
+  __HAL_TIM_DISABLE(&htim15);
+
+  // 2. Remettre les compteurs à 0 et effacer les drapeaux d'interruption/update
+  __HAL_TIM_SET_COUNTER(&htim15, 0);
+  __HAL_TIM_SET_COUNTER(&htim1, 0);
+  __HAL_TIM_SET_COUNTER(&htim3, 0);
+  __HAL_TIM_CLEAR_FLAG(&htim15, TIM_FLAG_UPDATE);
+  __HAL_TIM_CLEAR_FLAG(&htim1, TIM_FLAG_UPDATE);
+  __HAL_TIM_CLEAR_FLAG(&htim3, TIM_FLAG_UPDATE);
+
+  // 2. Armer les bases de temps des ESCLAVES (ils attendent le signal de TIM15)
+  HAL_TIM_Base_Start(&htim1);
+  HAL_TIM_Base_Start(&htim3);
+
+  // 3. Démarrer la base de temps du MAÎTRE (lance TIM1 et TIM3 exactement en même temps)
+  HAL_TIM_Base_Start(&htim15);
   /* USER CODE END 2 */
 
   /* Infinite loop */

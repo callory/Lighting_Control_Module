@@ -56,8 +56,8 @@ void changed_output_lcm(nom_gpio_e nom)
     case BT_CLIGNO_G_GPIO:
         if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
         {
-            start_pwm(PWM_CLIGNO_GAUCHE);
             start_pwm(PWM_LED_CLIGNO_G);
+            start_pwm(PWM_CLIGNO_GAUCHE);
         }
         else
         {
@@ -68,8 +68,8 @@ void changed_output_lcm(nom_gpio_e nom)
     case BT_CLIGNO_D_GPIO:
         if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
         {
-            start_pwm(PWM_CLIGNO_DROIT);
             start_pwm(PWM_LED_CLIGNO_D);
+            start_pwm(PWM_CLIGNO_DROIT);
         }
         else
         {
@@ -90,18 +90,18 @@ void changed_output_lcm(nom_gpio_e nom)
     case BT_WARNING_GPIO:
         if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
         {
-
-            start_pwm(PWM_CLIGNO_DROIT);
-            start_pwm(PWM_CLIGNO_GAUCHE);
             start_pwm(PWM_LED_CLIGNO_D);
             start_pwm(PWM_LED_CLIGNO_G);
+            start_pwm(PWM_CLIGNO_DROIT);
+            start_pwm(PWM_CLIGNO_GAUCHE);
         }
         else
         {
+
             stop_pwm(PWM_CLIGNO_DROIT);
             stop_pwm(PWM_CLIGNO_GAUCHE);
-            stop_pwm(PWM_LED_CLIGNO_D);
             stop_pwm(PWM_LED_CLIGNO_G);
+            stop_pwm(PWM_LED_CLIGNO_D);
         }
         break;
     default:
