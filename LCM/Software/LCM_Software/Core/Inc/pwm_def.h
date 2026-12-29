@@ -21,5 +21,6 @@ typedef struct {
 const definition_pwm_t *GetPWM(nom_pwm_e nom);
 void start_pwm(nom_pwm_e nom);
 void stop_pwm(nom_pwm_e nom);
+void init_pwm_channel(void);
 
 #endif // PWM_DEF_H
