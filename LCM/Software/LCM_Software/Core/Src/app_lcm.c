@@ -32,6 +32,8 @@ void changed_output_lcm(nom_gpio_e nom)
 {
     const definition_gpio_t *gpio_def = GetGPIO(nom);
     const definition_gpio_t *bt_warning = GetGPIO(BT_WARNING_GPIO);
+    // etat du GPIO rentré en paramètre
+    GPIO_PinState state_pin = HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) ;
 
     // Vérifie si le GPIO est valide et si son état a changé sinon on passe au suivant
     if (gpio_def == NULL)
@@ -43,7 +45,7 @@ void changed_output_lcm(nom_gpio_e nom)
     {
     case BT_FEUX_AR_GPIO:
 
-        if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
+        if (state_pin == GPIO_PIN_RESET)
         {
             set_gpio(EN_FEUX_D_GPIO);
             set_gpio(EN_FEUX_G_GPIO);
@@ -57,12 +59,12 @@ void changed_output_lcm(nom_gpio_e nom)
 
     case BT_CLIGNO_G_GPIO:
 
-        if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
+        if (state_pin == GPIO_PIN_RESET)
         {
             start_pwm(PWM_LED_CLIGNO_G);
             start_pwm(PWM_CLIGNO_GAUCHE);
         }
-        else if (HAL_GPIO_ReadPin(bt_warning->port_gpio, bt_warning->pin_number) != GPIO_PIN_RESET && HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) != GPIO_PIN_RESET)
+        else if (HAL_GPIO_ReadPin(bt_warning->port_gpio, bt_warning->pin_number) != GPIO_PIN_RESET && state_pin != GPIO_PIN_RESET)
         {
             stop_pwm(PWM_CLIGNO_GAUCHE);
             stop_pwm(PWM_LED_CLIGNO_G);
@@ -70,23 +72,23 @@ void changed_output_lcm(nom_gpio_e nom)
         break;
     case BT_CLIGNO_D_GPIO:
 
-        if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
+        if (state_pin == GPIO_PIN_RESET)
         {
             start_pwm(PWM_LED_CLIGNO_D);
             start_pwm(PWM_CLIGNO_DROIT);
         }
-        else if (HAL_GPIO_ReadPin(bt_warning->port_gpio, bt_warning->pin_number) != GPIO_PIN_RESET && HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) != GPIO_PIN_RESET)
+        else if (HAL_GPIO_ReadPin(bt_warning->port_gpio, bt_warning->pin_number) != GPIO_PIN_RESET && state_pin != GPIO_PIN_RESET)
         {
             stop_pwm(PWM_CLIGNO_DROIT);
             stop_pwm(PWM_LED_CLIGNO_D);
         }
         break;
     case PEDALE_FREIN_GPIO:
-        if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
+        if (state_pin == GPIO_PIN_RESET)
         {
             reset_gpio(EN_STOP_AR_GPIO);
         }
-        else if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_SET)
+        else if (state_pin == GPIO_PIN_SET)
         {
             set_gpio(EN_STOP_AR_GPIO);
         }
@@ -95,19 +97,19 @@ void changed_output_lcm(nom_gpio_e nom)
         const definition_gpio_t *g_cg = GetGPIO(BT_CLIGNO_G_GPIO);
         const definition_gpio_t *g_cd = GetGPIO(BT_CLIGNO_D_GPIO);
 
-        if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
+        if (state_pin == GPIO_PIN_RESET)
         {
             start_pwm(PWM_LED_CLIGNO_D);
             start_pwm(PWM_LED_CLIGNO_G);
             start_pwm(PWM_CLIGNO_DROIT);
             start_pwm(PWM_CLIGNO_GAUCHE);
         }
-        else if (HAL_GPIO_ReadPin(g_cd->port_gpio, g_cd->pin_number) == GPIO_PIN_RESET && HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) != GPIO_PIN_RESET)
+        else if (HAL_GPIO_ReadPin(g_cd->port_gpio, g_cd->pin_number) == GPIO_PIN_RESET && state_pin != GPIO_PIN_RESET)
         {
             stop_pwm(PWM_CLIGNO_GAUCHE);
             stop_pwm(PWM_LED_CLIGNO_G);
         }
-        else if (HAL_GPIO_ReadPin(g_cg->port_gpio, g_cg->pin_number) == GPIO_PIN_RESET && HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) != GPIO_PIN_RESET)
+        else if (HAL_GPIO_ReadPin(g_cg->port_gpio, g_cg->pin_number) == GPIO_PIN_RESET && state_pin != GPIO_PIN_RESET)
         {
             stop_pwm(PWM_CLIGNO_DROIT);
             stop_pwm(PWM_LED_CLIGNO_D);
