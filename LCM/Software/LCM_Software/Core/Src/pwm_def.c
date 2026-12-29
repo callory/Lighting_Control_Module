@@ -25,12 +25,10 @@ void start_pwm(nom_pwm_e nom)
 
         if ((strcmp(pwm_def->fct_pwm, "CLIGNO_DROIT") == 0) || (strcmp(pwm_def->fct_pwm, "LED_CLIGNO_D") == 0))
         {
-            // HAL_TIMEx_PWMN_Start(pwm_def->htim, pwm_def->channel);
             pwm_def->htim->Instance->CCER |= (TIM_CCER_CC1NE << (pwm_def->channel & 0x1FU));
         }
         else if ((strcmp(pwm_def->fct_pwm, "CLIGNO_GAUCHE") == 0) || (strcmp(pwm_def->fct_pwm, "LED_CLIGNO_G") == 0))
         {
-            // HAL_TIM_PWM_Start(pwm_def->htim, pwm_def->channel);
             pwm_def->htim->Instance->CCER |= (TIM_CCER_CC1E << (pwm_def->channel & 0x1FU));
         }
     }
@@ -43,15 +41,12 @@ void stop_pwm(nom_pwm_e nom)
     {
         if ((strcmp(pwm_def->fct_pwm, "CLIGNO_DROIT") == 0) || (strcmp(pwm_def->fct_pwm, "LED_CLIGNO_D") == 0))
         {
-            // HAL_TIMEx_PWMN_Stop(pwm_def->htim, pwm_def->channel);
-            pwm_def->htim->Instance->CCER &= ~(TIM_CCER_CC1NE << (pwm_def->channel & 0x1FU));
+            pwm_def->htim->Instance->CCER &= ~(TIM_CCER_CC1NE << (pwm_def->channel & 0x1FU)); // décale pour correspondre au bon canal
         }
         else if ((strcmp(pwm_def->fct_pwm, "CLIGNO_GAUCHE") == 0) || (strcmp(pwm_def->fct_pwm, "LED_CLIGNO_G") == 0))
         {
-            // HAL_TIM_PWM_Stop(pwm_def->htim, pwm_def->channel);
             pwm_def->htim->Instance->CCER &= ~(TIM_CCER_CC1E << (pwm_def->channel & 0x1FU));
         }
-        // __HAL_TIM_SET_COUNTER(pwm_def->htim,0);
     }
 }
 

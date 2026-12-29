@@ -31,6 +31,8 @@ void HAL_GPIO_EXTI_Falling_Callback(uint16_t GPIO_Pin) { exti_event(GPIO_Pin); }
 void changed_output_lcm(nom_gpio_e nom)
 {
     const definition_gpio_t *gpio_def = GetGPIO(nom);
+    const definition_gpio_t *bt_warning = GetGPIO(BT_WARNING_GPIO);
+
     // Vérifie si le GPIO est valide et si son état a changé sinon on passe au suivant
     if (gpio_def == NULL)
     {
@@ -54,24 +56,26 @@ void changed_output_lcm(nom_gpio_e nom)
         break;
 
     case BT_CLIGNO_G_GPIO:
+
         if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
         {
             start_pwm(PWM_LED_CLIGNO_G);
             start_pwm(PWM_CLIGNO_GAUCHE);
         }
-        else
+        else if (HAL_GPIO_ReadPin(bt_warning->port_gpio, bt_warning->pin_number) != GPIO_PIN_RESET && HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) != GPIO_PIN_RESET)
         {
             stop_pwm(PWM_CLIGNO_GAUCHE);
             stop_pwm(PWM_LED_CLIGNO_G);
         }
         break;
     case BT_CLIGNO_D_GPIO:
+
         if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
         {
             start_pwm(PWM_LED_CLIGNO_D);
             start_pwm(PWM_CLIGNO_DROIT);
         }
-        else
+        else if (HAL_GPIO_ReadPin(bt_warning->port_gpio, bt_warning->pin_number) != GPIO_PIN_RESET && HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) != GPIO_PIN_RESET)
         {
             stop_pwm(PWM_CLIGNO_DROIT);
             stop_pwm(PWM_LED_CLIGNO_D);
@@ -88,6 +92,9 @@ void changed_output_lcm(nom_gpio_e nom)
         }
         break;
     case BT_WARNING_GPIO:
+        const definition_gpio_t *g_cg = GetGPIO(BT_CLIGNO_G_GPIO);
+        const definition_gpio_t *g_cd = GetGPIO(BT_CLIGNO_D_GPIO);
+
         if (HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) == GPIO_PIN_RESET)
         {
             start_pwm(PWM_LED_CLIGNO_D);
@@ -95,9 +102,18 @@ void changed_output_lcm(nom_gpio_e nom)
             start_pwm(PWM_CLIGNO_DROIT);
             start_pwm(PWM_CLIGNO_GAUCHE);
         }
+        else if (HAL_GPIO_ReadPin(g_cd->port_gpio, g_cd->pin_number) == GPIO_PIN_RESET && HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) != GPIO_PIN_RESET)
+        {
+            stop_pwm(PWM_CLIGNO_GAUCHE);
+            stop_pwm(PWM_LED_CLIGNO_G);
+        }
+        else if (HAL_GPIO_ReadPin(g_cg->port_gpio, g_cg->pin_number) == GPIO_PIN_RESET && HAL_GPIO_ReadPin(gpio_def->port_gpio, gpio_def->pin_number) != GPIO_PIN_RESET)
+        {
+            stop_pwm(PWM_CLIGNO_DROIT);
+            stop_pwm(PWM_LED_CLIGNO_D);
+        }
         else
         {
-
             stop_pwm(PWM_CLIGNO_DROIT);
             stop_pwm(PWM_CLIGNO_GAUCHE);
             stop_pwm(PWM_LED_CLIGNO_G);
@@ -121,9 +137,8 @@ void app_lcm_init(void)
         }
         changed_output_lcm(nom); // Appelle la fonction pour gérer le changement d'état du GPIO
     }
-    // Initialisation des GPIO et PWM si nécessaire
-    // Vous pouvez ajouter ici le code pour initialiser les GPIO et PWM utilisés dans l'application
 }
+
 void app_lcm_run(void)
 {
     /*TODO
